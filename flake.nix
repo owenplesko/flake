@@ -33,7 +33,6 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =
@@ -87,6 +86,15 @@
           ./hosts/personal-laptop/configuration.nix
         ];
       };
+
+    homeConfigurations."owenp@work-laptop" = inputs.home-manager.lib.homeManagerConfiguration {
+      pkgs = import nixpkgs {
+        system = "aarch64-darwin";
+        config.allowUnfree = true;
+      };
+      extraSpecialArgs = {inherit inputs;};
+      modules = [./hosts/work-laptop/home.nix];
+    };
 
       packages = forAllSystems (system: {
         myNvim = nixpkgs.legacyPackages.${system}.callPackage ./packages/nvim { };
