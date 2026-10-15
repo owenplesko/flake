@@ -11,10 +11,10 @@ vim.opt.expandtab = true
 vim.opt.smartindent = true
 
 vim.opt.wrap = false
+vim.opt.termguicolors = true
+vim.cmd.colorscheme("catppuccin")
 
 vim.opt.incsearch = true -- incremental search
-
-vim.opt.termguicolors = true
 
 vim.diagnostic.config({
 	virtual_text = true, -- show inline errors

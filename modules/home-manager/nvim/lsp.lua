@@ -36,3 +36,38 @@ vim.lsp.enable("tailwindcss")
 vim.lsp.enable("pyright")
 vim.lsp.enable("zls")
 vim.lsp.enable("rust_analyzer")
+-- Java LSP via nvim-jdtls
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "java",
+  callback = function()
+    local root_dir = vim.fs.root(0, {
+      "gradlew",
+      "build.gradle",
+      "build.gradle.kts",
+      "settings.gradle",
+      "settings.gradle.kts",
+      "pom.xml",
+      ".git",
+    })
+    if not root_dir then
+      return
+    end
+
+    require("jdtls").start_or_attach({
+      cmd = { "jdtls-lombok" },
+      root_dir = root_dir,
+      settings = {
+        java = {
+          configuration = {
+            updateBuildConfiguration = "automatic",
+          },
+          import = {
+            gradle = {
+              enabled = true,
+            },
+          },
+        },
+      },
+    })
+  end,
+})

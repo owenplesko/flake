@@ -11,6 +11,11 @@
     tailwindcss-language-server
     pyright
     zls
+    jdt-language-server
+    lombok
+    (pkgs.writeShellScriptBin "jdtls-lombok" ''
+      exec ${pkgs.jdt-language-server}/bin/jdtls --jvm-arg=-javaagent:${pkgs.lombok}/share/java/lombok.jar "$@"
+    '')
 
     # formatters
     alejandra
@@ -32,6 +37,7 @@
     plugins = with pkgs.vimPlugins; [
       nvim-lspconfig
       mini-nvim
+      diffview-nvim
       neo-tree-nvim
       telescope-nvim
       telescope-fzf-native-nvim
@@ -39,6 +45,7 @@
       tailwind-tools-nvim
       blink-cmp
       conform-nvim
+      catppuccin-nvim
       nvim-treesitter
       (nvim-treesitter.withPlugins (p: [
         p.tree-sitter-nix
@@ -51,7 +58,18 @@
         p.tree-sitter-go
         p.tree-sitter-typescript
         p.tree-sitter-javascript
+        p.tree-sitter-java
       ]))
+      (pkgs.vimUtils.buildVimPlugin {
+        pname = "nvim-jdtls";
+        version = "unstable-2026-03-21";
+        src = pkgs.fetchFromGitHub {
+          owner = "mfussenegger";
+          repo = "nvim-jdtls";
+          rev = "6e9d953f0b82bccdb834cfde0e893f3119c22592";
+          sha256 = "0jsbcmbxharqfwwvx6s4g1a7fpj70b5b71nm14bshhacix732i70";
+        };
+      })
     ];
 
     initLua = ''

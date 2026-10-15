@@ -86,8 +86,15 @@
           ./hosts/personal-laptop/configuration.nix
         ];
       };
+      server = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs;};
+        system = "x86_64-linux";
+        modules = [
+          ./hosts/server/configuration.nix
+        ];
+      };
 
-    homeConfigurations."owenp@work-laptop" = inputs.home-manager.lib.homeManagerConfiguration {
+    homeConfigurations."work-laptop" = inputs.home-manager.lib.homeManagerConfiguration {
       pkgs = import nixpkgs {
         system = "aarch64-darwin";
         config.allowUnfree = true;
