@@ -11,7 +11,9 @@
     tailwindcss-language-server
     pyright
     zls
+    terraform-ls
     jdt-language-server
+    groovy-language-server
     lombok
     (pkgs.writeShellScriptBin "jdtls-lombok" ''
       exec ${pkgs.jdt-language-server}/bin/jdtls --jvm-arg=-javaagent:${pkgs.lombok}/share/java/lombok.jar "$@"
@@ -59,6 +61,7 @@
         p.tree-sitter-typescript
         p.tree-sitter-javascript
         p.tree-sitter-java
+        p.tree-sitter-groovy
       ]))
       (pkgs.vimUtils.buildVimPlugin {
         pname = "nvim-jdtls";

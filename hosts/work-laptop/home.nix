@@ -1,12 +1,8 @@
-{
-  pkgs,
-  lib,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ../../modules/home-manager/nvim
-    # ../../modules/home-manager/zsh
-    # ../../modules/home-manager/starship
+    ../../modules/home-manager/zsh
+    ../../modules/home-manager/starship
   ];
 
   programs.home-manager.enable = true;
@@ -16,7 +12,41 @@
     fastfetch
     jdk21
     gradle
+    groovy
     maven
+    nodejs_24
+    yarn-berry_3
+    awscli2
+    (stdenv.mkDerivation {
+      pname = "terraform";
+      version = "1.8.5";
+      src = fetchurl {
+        url = "https://releases.hashicorp.com/terraform/1.8.5/terraform_1.8.5_darwin_arm64.zip";
+        sha256 = "sha256-YnxQBatKK+42MW9JZ6QfFtVfeepzf3i2uzQyXHKMc+E=";
+      };
+      nativeBuildInputs = [unzip];
+      sourceRoot = ".";
+      installPhase = ''
+        mkdir -p $out/bin
+        install -m755 terraform $out/bin/terraform
+      '';
+    })
+
+    (stdenv.mkDerivation {
+      pname = "opencode";
+      version = "1.19.0";
+      src = fetchurl {
+        url = "https://github.com/anomalyco/opencode/releases/download/v1.19.0/opencode-darwin-arm64.zip";
+        sha256 = "sha256-DV9RGUjW+/7fm7FnU8CsQmE9zI3nXZ3rfo0M9YTI+6Y=";
+      };
+      nativeBuildInputs = [unzip];
+      sourceRoot = ".";
+      installPhase = ''
+        mkdir -p $out/bin
+        cp opencode $out/bin/opencode
+        chmod +x $out/bin/opencode
+      '';
+    })
   ];
 
   fonts.fontconfig.enable = true;
