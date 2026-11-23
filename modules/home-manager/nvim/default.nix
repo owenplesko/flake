@@ -8,6 +8,8 @@
     lua-language-server
     gopls
     typescript-language-server
+    vscode-langservers-extracted
+    yaml-language-server
     tailwindcss-language-server
     pyright
     zls
@@ -38,6 +40,7 @@
 
     plugins = with pkgs.vimPlugins; [
       nvim-lspconfig
+      codecompanion-nvim
       mini-nvim
       diffview-nvim
       neo-tree-nvim

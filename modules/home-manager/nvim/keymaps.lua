@@ -31,7 +31,18 @@ vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help ta
 local blink = require("blink.cmp")
 blink.setup({
 	keymap = {
-		["<Tab>"] = { "snippet_forward", "accept", "fallback"},
+		["<Tab>"] = { "snippet_forward", "accept", "fallback" },
 		["<C-y>"] = false,
+	},
+})
+
+require("codecompanion").setup({
+	interactions = {
+		chat = {
+			adapter = "opencode",
+		},
+		inline = {
+			adapter = "opencode",
+		},
 	},
 })

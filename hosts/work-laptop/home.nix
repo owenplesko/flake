@@ -17,6 +17,7 @@
     nodejs_24
     yarn-berry_3
     awscli2
+    github-cli
     (stdenv.mkDerivation {
       pname = "terraform";
       version = "1.8.5";

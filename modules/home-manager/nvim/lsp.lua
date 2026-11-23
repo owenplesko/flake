@@ -1,6 +1,4 @@
--- load blink and get capabilitiesrequire("blink"
---local blink = require("blink.cmp")
---blink.setup()
+local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 -- setup conform code formatting
 require("conform").setup({
@@ -38,6 +36,28 @@ vim.lsp.enable("pyright")
 vim.lsp.enable("zls")
 vim.lsp.enable("rust_analyzer")
 vim.lsp.enable("terraformls")
+
+-- JSON Schema completion and validation for JSON and YAML files.
+vim.lsp.config("jsonls", {
+	capabilities = capabilities,
+	settings = {
+		json = {
+			validate = { enable = true },
+		},
+	},
+})
+vim.lsp.config("yamlls", {
+	capabilities = capabilities,
+	settings = {
+		yaml = {
+			completion = true,
+			hover = true,
+			validate = true,
+		},
+	},
+})
+vim.lsp.enable("jsonls")
+vim.lsp.enable("yamlls")
 
 -- Groovy LSP for Gradle Groovy DSL, Groovy scripts, and Jenkinsfiles.
 vim.filetype.add({
