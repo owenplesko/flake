@@ -1,0 +1,89 @@
+{pkgs}: let
+  runtimeDeps = with pkgs; [
+    # telescope
+    ripgrep
+    fd
+  ];
+
+  # these can be overridden by system packages
+  fallbackDeps = with pkgs; [
+    # default LSPs
+    nil
+    lua-language-server
+    gopls
+    typescript-language-server
+    tailwindcss-language-server
+    pyright
+    zls
+    rust-analyzer
+    clang-tools
+    vscode-langservers-extracted
+    jdt-language-server
+    kotlin-language-server
+    bash-language-server
+    dockerfile-language-server-nodejs
+    terraform-ls
+    yaml-language-server
+    marksman
+    sqls
+  ];
+
+  plugins = with pkgs.vimPlugins; [
+    nvim-lspconfig
+    nvim-treesitter
+    telescope-nvim
+    telescope-fzf-native-nvim
+  ];
+
+  treeSitterGrammar = pkgs.nvim-treesitter.withPlugins (p:
+    with p; [
+      c
+      lua
+      html
+      css
+      javascript
+      typescript
+      tsx
+      jsx
+      json
+      cpp
+      rust
+      go
+      gomod
+      gosum
+      zig
+      java
+      kotlin
+      python
+      bash
+      nix
+      dockerfile
+      terraform
+      hcl
+      yaml
+      make
+      sql
+      markdown
+      markdown_inline
+      regex
+      diff
+      git_config
+      git_rebase
+      gitcommit
+      gitignore
+    ]);
+in
+  pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
+    plugins = plugins ++ treeSitterGrammar;
+    luaRcContent = builtins.readFile ./init.lua;
+    wrapperArgs = [
+      "--prefix"
+      "PATH"
+      ":"
+      (pkgs.lib.makeBinPath runtimeDeps)
+      "--suffix"
+      "PATH"
+      ":"
+      (pkgs.lib.makeBinPath fallbackDeps)
+    ];
+  }

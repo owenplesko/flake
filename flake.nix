@@ -30,7 +30,14 @@
     };
   };
 
-  outputs = {nixpkgs, nix-darwin,...} @ inputs: {
+  outputs = {
+    nixpkgs,
+    nix-darwin,
+    ...
+  } @ inputs: let
+    system = "x86_64-linux";
+    pkgs = nixpkgs.legacyPackages.${system};
+  in {
     nixosConfigurations = {
       personal = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
@@ -49,8 +56,10 @@
     };
     darwinConfigurations."Owens-MacBook" = nix-darwin.lib.darwinSystem {
       specialArgs = {inherit inputs;};
-      system= "aarch64-darwin";
+      system = "aarch64-darwin";
       modules = [./hosts/personal-laptop/configuration.nix];
     };
+
+    packages.${system}.myVim = pkgs.callPackage ./packages/nvim {};
   };
 }
