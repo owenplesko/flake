@@ -85,5 +85,8 @@ in
       "PATH"
       ":"
       (pkgs.lib.makeBinPath fallbackDeps)
+      "--set"
+      "NVIM_APPNAME"
+      "myvim"
     ];
   }
