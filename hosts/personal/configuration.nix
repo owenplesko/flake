@@ -90,9 +90,12 @@
 
   virtualisation.docker.enable = true;
 
+  # gamez
+  programs.gamescope.enable = true;
+  programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
-    gamescopeSession.enable = true;
+    extraPackages = with pkgs; [er-patcher];
   };
 
   # PORTAL
