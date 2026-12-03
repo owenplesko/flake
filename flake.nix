@@ -35,8 +35,8 @@
     nix-darwin,
     ...
   } @ inputs: let
-    system = "x86_64-linux";
-    pkgs = nixpkgs.legacyPackages.${system};
+    supportedSystems = [ "x86_64-linux" "aarch64-darwin" ];
+    forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
   in {
     nixosConfigurations = {
       personal = nixpkgs.lib.nixosSystem {
@@ -60,6 +60,8 @@
       modules = [./hosts/personal-laptop/configuration.nix];
     };
 
-    packages.${system}.myNvim = pkgs.callPackage ./packages/nvim {};
+    packages = forAllSystems (system: {
+      myNvim = nixpkgs.legacyPackages.${system}.callPackage ./packages/nvim {};
+    });
   };
 }

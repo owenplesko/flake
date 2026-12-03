@@ -6,7 +6,6 @@
 }: {
   imports = [
     ../../modules/home-manager/firefox
-    ../../modules/home-manager/nvim
     ../../modules/home-manager/git
     ../../modules/home-manager/starship
     ../../modules/home-manager/zsh
@@ -53,6 +52,7 @@
     remmina
 
     # dev
+    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myNvim
     beekeeper-studio
     docker
     go
