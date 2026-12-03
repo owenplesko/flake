@@ -153,6 +153,12 @@ require("themery").setup({
 })
 vim.keymap.set("n", "<leader>t", "<cmd>Themery<CR>", {desc = "Open Themery" })
 
-vim.keymap.set("n", "<leader>e", function()
-  require("yazi").yazi()
-end)
+require("neo-tree").setup({
+  filesystem = {
+    follow_current_file = {
+      enabled = true,
+    },
+  },
+})
+
+vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle Neo-tree file explorer" })

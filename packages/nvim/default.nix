@@ -1,6 +1,5 @@
 {pkgs}: let
   runtimeDeps = with pkgs; [
-    yazi
     ripgrep
     fd
   ];
@@ -29,7 +28,7 @@
   ];
 
   plugins = with pkgs.vimPlugins; [
-    yazi-nvim 
+    neo-tree-nvim
     nvim-lspconfig
     blink-cmp
 
