@@ -60,6 +60,6 @@
       modules = [./hosts/personal-laptop/configuration.nix];
     };
 
-    packages.${system}.myVim = pkgs.callPackage ./packages/nvim {};
+    packages.${system}.myNvim = pkgs.callPackage ./packages/nvim {};
   };
 }

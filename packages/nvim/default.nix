@@ -1,6 +1,6 @@
 {pkgs}: let
   runtimeDeps = with pkgs; [
-    # telescope
+    yazi
     ripgrep
     fd
   ];
@@ -29,9 +29,19 @@
   ];
 
   plugins = with pkgs.vimPlugins; [
+    yazi-nvim 
     nvim-lspconfig
+    blink-cmp
+
+    themery-nvim
+    catppuccin-nvim
+    tokyonight-nvim
+    kanagawa-nvim
+    rose-pine
+
     telescope-nvim
     telescope-fzf-native-nvim
+
     nvim-treesitter
     (
       nvim-treesitter.withPlugins (p:

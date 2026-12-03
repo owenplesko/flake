@@ -1,21 +1,50 @@
+-- @diagnostic global vim
+
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Clipboard
-vim.opt.clipboard = "unnamedplus" -- use system clipboard for yank
-
--- Line Numbers
-vim.opt.nu = true -- set line numbers
+vim.opt.number = true
 vim.opt.relativenumber = true
 
--- Indentation
+-- use system clipboard for yank
+vim.opt.clipboard = "unnamedplus"
+
+-- save undo history across sessions
+vim.opt.undofile = true
+
+-- sets how neovim will display certain whitespace characters in the editor.
+vim.opt.list = true
+vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+
+-- enable live preview of substitutions
+vim.opt.inccommand = "split"
+
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
+-- keep indentation on wrapped lines
+vim.opt.breakindent = true
+
 vim.opt.tabstop = 2
-vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
-vim.opt.smartindent = true -- TODO: explore tree-sitter indent
+vim.opt.textwidth = 80
 
--- LSP
+vim.diagnostic.config({
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = " ",
+			[vim.diagnostic.severity.WARN] = " ",
+			[vim.diagnostic.severity.INFO] = " ",
+			[vim.diagnostic.severity.HINT] = " ",
+		},
+	},
+	virtual_text = true, -- show inline diagnostics
+})
+
+-- always show signcolumn to prevent text shifting
+vim.opt.signcolumn = "yes"
+
 vim.lsp.enable({
 	"nil_ls",
 	"lua_ls",
@@ -39,30 +68,107 @@ vim.lsp.enable({
 	"sqls",
 })
 
--- Telescope
-local telescope = require("telescope")
-telescope.load_extension("fzf")
+-- enable vim global in nvim config file
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      diagnostics = {
+        globals = { "vim" },
+      },
+      workspace = {
+        library = vim.api.nvim_get_runtime_file("", true),
+      },
+    },
+  },
+})
 
 -- Keybinds
-vim.keymap.set("n", "<leader>h", ":nohlsearch<CR>") -- clear highlights
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>") -- clear highlights
 
--- Disable arrow keys
-vim.keymap.set("", "<Up>", "<Nop>")
-vim.keymap.set("", "<Down>", "<Nop>")
-vim.keymap.set("", "<Left>", "<Nop>")
-vim.keymap.set("", "<Right>", "<Nop>")
-
-vim.keymap.set("n", "<leader>wa", vim.cmd.wall) -- write all
-
--- Code actions
 vim.keymap.set("n", "<leader>ca", function()
 	vim.lsp.buf.code_action()
 end, { desc = "View Code Actions" })
+
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "LSP Definition" })
 
-local builtin = require("telescope.builtin")
-vim.keymap.set("n", "<leader>fr", builtin.lsp_references, { desc = "LSP References (Telescope)" })
-vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
-vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
-vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
-vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+-- silently disable arrow keys in normal mode
+vim.keymap.set("n", "<Left>", "<Nop>")
+vim.keymap.set("n", "<Right>", "<Nop>")
+vim.keymap.set("n", "<Up>", "<Nop>")
+vim.keymap.set("n", "<Down>", "<Nop>")
+
+-- Plugins
+-- start treesitter highlighting on buffers that have a parser available
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(args)
+		local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+		if lang and vim.treesitter.language.add(lang) then
+			vim.treesitter.start(args.buf, lang)
+		end
+	end,
+})
+
+require("blink.cmp").setup({
+	completion = {
+		documentation = {
+			auto_show = true,
+		},
+	},
+
+	-- default blink keymaps
+	keymap = {
+		["<Up>"] = { "select_prev", "fallback_to_mappings" },
+		["<Down>"] = { "select_next", "fallback_to_mappings" },
+
+		["<Right>"] = { "select_and_accept", "fallback" },
+		["<Left>"] = { "cancel", "fallback" },
+		["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
+
+		["<Tab>"] = { "snippet_forward", "fallback" },
+		["<S-Tab>"] = { "snippet_backward", "fallback" },
+
+		["<C-b>"] = { "scroll_documentation_up", "fallback" },
+		["<C-f>"] = { "scroll_documentation_down", "fallback" },
+	},
+})
+
+local telescope = require("telescope")
+telescope.load_extension("fzf")
+
+local pickers = require("telescope.builtin")
+
+vim.keymap.set("n", "<leader>sp", pickers.builtin, { desc = "[S]earch Builtin [P]ickers" })
+vim.keymap.set("n", "<leader>sb", pickers.buffers, { desc = "[S]earch [B]uffers" })
+vim.keymap.set("n", "<leader>sf", pickers.find_files, { desc = "[S]earch [F]iles" })
+vim.keymap.set("n", "<leader>sw", pickers.grep_string, { desc = "[S]earch Current [W]ord" })
+vim.keymap.set("n", "<leader>sg", pickers.live_grep, { desc = "[S]earch by [G]rep" })
+vim.keymap.set("n", "<leader>sr", pickers.resume, { desc = "[S]earch [R]esume" })
+
+vim.keymap.set("n", "<leader>sh", pickers.help_tags, { desc = "[S]earch [H]elp" })
+vim.keymap.set("n", "<leader>sm", pickers.man_pages, { desc = "[S]earch [M]anuals" })
+
+require("themery").setup({
+  themes = {"catppuccin", "tokyonight", "kanagawa", "rose-pine"},
+  livePreview = true,
+})
+vim.keymap.set("n", "<leader>t", "<cmd>Themery<CR>", {desc = "Open Themery" })
+
+-- (Obtain yazi.nvim and its dependencies using your preferred method first)
+--
+-- Next, map a key to open yazi.nvim
+vim.keymap.set("n", "<leader>e", function()
+  require("yazi").yazi()
+end)
+
+-- 👇 if you use `open_for_directories=true`, this is recommended.
+--
+-- mark netrw as loaded so it's not loaded at all.
+-- More details: https://github.com/mikavilpas/yazi.nvim/issues/802
+vim.g.loaded_netrwPlugin = 1
+vim.api.nvim_create_autocmd("UIEnter", {
+  callback = function()
+    require("yazi").setup({
+      open_for_directories = true,
+    })
+  end,
+})
