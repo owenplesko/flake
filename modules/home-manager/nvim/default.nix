@@ -4,7 +4,7 @@
     ripgrep
 
     # language servers
-    nil
+    nixd
     lua-language-server
     gopls
     typescript-language-server

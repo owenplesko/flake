@@ -27,7 +27,7 @@ require("conform").setup({
 })
 
 -- setup lsp servers
-vim.lsp.enable("nil_ls")
+vim.lsp.enable("nixd")
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("gopls")
 vim.lsp.enable("ts_ls")

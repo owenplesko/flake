@@ -9,6 +9,7 @@
 
   home.packages = with pkgs; [
     maple-mono.NF-unhinted
+    uv
     fastfetch
     jdk21
     gradle
