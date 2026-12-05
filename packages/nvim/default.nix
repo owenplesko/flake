@@ -31,6 +31,7 @@
     neo-tree-nvim
     markview-nvim
     nvim-lspconfig
+    conform-nvim
     blink-cmp
 
     themery-nvim
