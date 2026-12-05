@@ -23,16 +23,6 @@
   # silence warning
   gtk.gtk4.theme = config.gtk.theme;
 
-  nixpkgs = {
-    overlays = [inputs.nur.overlays.default];
-    config = {
-      allowUnfree = true;
-      permittedInsecurePackages = [
-        "beekeeper-studio-5.3.4"
-      ];
-    };
-  };
-
   home.sessionVariables = {
     SOPS_AGE_KEY_FILE = "/etc/sops/age/keys.txt";
   };
@@ -54,7 +44,6 @@
     # dev
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myNvim
     opencode
-    beekeeper-studio
     docker
     go
     zig

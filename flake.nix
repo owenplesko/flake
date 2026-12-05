@@ -39,12 +39,16 @@
     nixpkgs,
     nix-darwin,
     opencode,
+    nur,
     ...
   } @ inputs: let
     supportedSystems = [ "x86_64-linux" "aarch64-darwin" ];
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     overlayModule = {
-      nixpkgs.overlays = [opencode.overlays.default];
+      nixpkgs.overlays = [
+        opencode.overlays.default
+        nur.overlays.default
+      ];
     };
   in {
     nixosConfigurations = {
