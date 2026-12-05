@@ -29,6 +29,7 @@
 
   plugins = with pkgs.vimPlugins; [
     neo-tree-nvim
+    markview-nvim
     nvim-lspconfig
     blink-cmp
 
