@@ -29,16 +29,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    opencode = {
-      url = "github:anomalyco/opencode";
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
   };
 
   outputs = {
     nixpkgs,
     nix-darwin,
-    opencode,
+    llm-agents,
     nur,
     ...
   } @ inputs: let
@@ -46,9 +47,13 @@
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     overlayModule = {
       nixpkgs.overlays = [
-        opencode.overlays.default
+        llm-agents.overlays.default
         nur.overlays.default
       ];
+      nix.settings = {
+        extra-substituters = [ "https://cache.numtide.com" ];
+        extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
+      };
     };
   in {
     nixosConfigurations = {
