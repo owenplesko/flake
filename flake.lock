@@ -262,12 +262,33 @@
         "type": "github"
       }
     },
+    "opencode": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796434455,
+        "narHash": "sha256-gwz3hfpDADN2A6J2+HFxAn5yhc6kP/sk5Atg+z3h4d8=",
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "rev": "3809c867fe88a22d8589b3d2a755f7f470db6f64",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "nur": "nur",
+        "opencode": "opencode",
         "sops-nix": "sops-nix",
         "stylix": "stylix"
       }
