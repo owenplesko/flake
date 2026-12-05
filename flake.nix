@@ -28,21 +28,31 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    opencode = {
+      url = "github:anomalyco/opencode";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     nixpkgs,
     nix-darwin,
+    opencode,
     ...
   } @ inputs: let
     supportedSystems = [ "x86_64-linux" "aarch64-darwin" ];
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+    overlayModule = {
+      nixpkgs.overlays = [opencode.overlays.default];
+    };
   in {
     nixosConfigurations = {
       personal = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         system = "x86_64-linux";
         modules = [
+          overlayModule
           ./hosts/personal/configuration.nix
         ];
       };
@@ -57,7 +67,10 @@
     darwinConfigurations."Owens-MacBook" = nix-darwin.lib.darwinSystem {
       specialArgs = {inherit inputs;};
       system = "aarch64-darwin";
-      modules = [./hosts/personal-laptop/configuration.nix];
+      modules = [
+        overlayModule
+        ./hosts/personal-laptop/configuration.nix
+      ];
     };
 
     packages = forAllSystems (system: {

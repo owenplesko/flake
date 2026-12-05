@@ -53,6 +53,7 @@
 
     # dev
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myNvim
+    opencode
     beekeeper-studio
     docker
     go
