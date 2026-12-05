@@ -47,7 +47,7 @@
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     overlayModule = {
       nixpkgs.overlays = [
-        llm-agents.overlays.default
+        llm-agents.overlays.shared-nixpkgs
         nur.overlays.default
       ];
       nix.settings = {

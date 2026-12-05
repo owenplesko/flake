@@ -43,7 +43,7 @@
 
     # dev
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myNvim
-    opencode
+    llm-agents.opencode
     docker
     go
     zig
