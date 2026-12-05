@@ -25,6 +25,16 @@
     yaml-language-server
     marksman
     sqls
+
+    # default formatters
+    stylua
+    gotools
+    go
+    rustfmt
+    ruff
+    prettierd
+    shfmt
+    nixfmt
   ];
 
   plugins = with pkgs.vimPlugins; [

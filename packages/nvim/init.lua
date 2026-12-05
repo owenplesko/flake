@@ -166,9 +166,64 @@ require("neo-tree").setup({
 vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle Neo-tree file explorer" })
 
 local conform = require("conform")
+
 conform.setup({
+  formatters_by_ft = {
+    lua = { "stylua" },
+    go = { "goimports", "gofmt" },
+    rust = { "rustfmt" },
+    python = { "ruff_organize_imports", "ruff_format" },
+    javascript = { "prettierd", },
+    javascriptreact = { "prettierd", },
+    typescript = { "prettierd", },
+    typescriptreact = { "prettierd", },
+    json = { "prettierd", },
+    yaml = { "prettierd", },
+    markdown = { "prettierd", },
+    html = { "prettierd", },
+    css = { "prettierd", },
+    sh = { "shfmt" },
+    bash = { "shfmt" },
+    nix = { "nixfmt" },
+  },
   default_format_opts = {
     lsp_format = "fallback",
   },
 })
-vim.keymap.set("n", "<leader>f", conform.format(), { desc = "Format Buffer" })
+
+local function get_conform_project_cfg()
+  local root = vim.fs.root(0, ".git")
+  if not root then return nil end
+
+  local path = root .. "/.conform.json"
+  local f = io.open(path, "r")
+  if not f then return nil end
+  local content = f:read("*a")
+  f:close()
+
+  local ok, cfg = pcall(vim.json.decode, content)
+  if not ok or type(cfg) ~= "table" then
+    vim.notify("Invalid .conform.json: " .. path, vim.log.levels.WARN)
+    return nil
+  end
+  return cfg
+end
+
+local conform_project_cfg_to_opts = function(cfg)
+  local ft = vim.bo.filetype
+
+  local formatters = cfg
+      and type(cfg.formatters_by_ft) == "table"
+      and cfg.formatters_by_ft[ft]
+      or nil
+
+  return {
+    formatters = formatters
+  }
+end
+
+vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+  local cfg = get_conform_project_cfg()
+  local opts = cfg and conform_project_cfg_to_opts(cfg)
+  conform.format(opts)
+end, { desc = "Format file" })
