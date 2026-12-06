@@ -182,7 +182,6 @@ require("themery").setup({
     "cyberdream",
     "vague",
     "poimandres",
-    "pink-panic",
   },
   livePreview = true,
 })

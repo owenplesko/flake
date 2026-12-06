@@ -26,17 +26,6 @@
 let
   inherit (pkgs) lib;
 
-  pink-panic-nvim = pkgs.vimUtils.buildVimPlugin {
-    pname = "pink-panic.nvim";
-    version = "unstable-2022-07-31";
-    src = pkgs.fetchFromGitHub {
-      owner = "Scysta";
-      repo = "pink-panic.nvim";
-      rev = "334b439e29a85521da9d0b3183fa2e8440a4b760";
-      hash = "sha256-LnZ2HIGBkcjypqpJVBUeN2yK8s4mvCzQ2/U/dN61H9I=";
-    };
-  };
-
   runtimeDeps = with pkgs; [
     ripgrep
     fd
@@ -236,7 +225,6 @@ let
 
     themery-nvim
     lush-nvim
-    pink-panic-nvim
     catppuccin-nvim
     tokyonight-nvim
     kanagawa-nvim
