@@ -218,7 +218,8 @@ local conform_project_cfg_to_opts = function(cfg)
       or nil
 
   return {
-    formatters = formatters
+    formatters = formatters,
+    lsp_format = formatters and "never" or nil
   }
 end
 

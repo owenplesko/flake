@@ -2,7 +2,8 @@
   inputs,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/secrets.nix
@@ -29,7 +30,7 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "backup";
-    extraSpecialArgs = {inherit inputs;};
+    extraSpecialArgs = { inherit inputs; };
     users = {
       owen = import ./home.nix;
     };
@@ -40,7 +41,12 @@
     owen = {
       initialPassword = "password";
       isNormalUser = true;
-      extraGroups = ["video" "wheel" "networkmanager" "docker"];
+      extraGroups = [
+        "video"
+        "wheel"
+        "networkmanager"
+        "docker"
+      ];
     };
   };
 
@@ -96,7 +102,7 @@
   programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
-    extraPackages = with pkgs; [er-patcher];
+    extraPackages = with pkgs; [ er-patcher ];
   };
 
   # PORTAL
@@ -117,15 +123,18 @@
     alsa.enable = true;
     alsa.support32Bit = true;
 
-    extraLadspaPackages = [pkgs.rnnoise-plugin];
+    extraLadspaPackages = [ pkgs.rnnoise-plugin ];
 
     extraConfig.pipewire = {
       "60-microphone-denoiser" = {
         "context.modules" = [
           {
             name = "libpipewire-module-rtkit";
-            args = {};
-            flags = ["ifexists" "nofail"];
+            args = { };
+            flags = [
+              "ifexists"
+              "nofail"
+            ];
           }
           {
             name = "libpipewire-module-filter-chain";
@@ -148,7 +157,7 @@
                 ];
               };
               "audio.rate" = 48000;
-              "audio.position" = ["FL"];
+              "audio.position" = [ "FL" ];
 
               "capture.props" = {
                 "node.passive" = true;
@@ -170,7 +179,7 @@
 
   # NVidia drivers
   hardware.graphics.enable = true;
-  services.xserver.videoDrivers = ["nvidia"];
+  services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     open = true;
     modesetting.enable = true;
