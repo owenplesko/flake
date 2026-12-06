@@ -1,0 +1,1 @@
+- add `gitsigns` plugin to nvim

@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   withLSPs ? true,
   withFormatters ? false,
   languagePacks ? [
@@ -25,6 +24,19 @@
   ],
 }:
 let
+  inherit (pkgs) lib;
+
+  pink-panic-nvim = pkgs.vimUtils.buildVimPlugin {
+    pname = "pink-panic.nvim";
+    version = "unstable-2022-07-31";
+    src = pkgs.fetchFromGitHub {
+      owner = "Scysta";
+      repo = "pink-panic.nvim";
+      rev = "334b439e29a85521da9d0b3183fa2e8440a4b760";
+      hash = "sha256-LnZ2HIGBkcjypqpJVBUeN2yK8s4mvCzQ2/U/dN61H9I=";
+    };
+  };
+
   runtimeDeps = with pkgs; [
     ripgrep
     fd
@@ -223,10 +235,27 @@ let
     blink-cmp
 
     themery-nvim
+    lush-nvim
+    pink-panic-nvim
     catppuccin-nvim
     tokyonight-nvim
     kanagawa-nvim
     rose-pine
+    gruvbox-nvim
+    everforest
+    nord-nvim
+    nightfox-nvim
+    dracula-nvim
+    onedark-nvim
+    onedarkpro-nvim
+    github-nvim-theme
+    oxocarbon-nvim
+    melange-nvim
+    material-nvim
+    kanagawa-paper-nvim
+    cyberdream-nvim
+    vague-nvim
+    poimandres-nvim
 
     telescope-nvim
     telescope-fzf-native-nvim

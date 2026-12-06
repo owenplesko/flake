@@ -150,7 +150,40 @@ vim.keymap.set("n", "<leader>sm", pickers.man_pages, { desc = "[S]earch [M]anual
 vim.keymap.set('n', 'grr', pickers.lsp_references, { desc = 'Goto References' })
 
 require("themery").setup({
-  themes = { "catppuccin", "tokyonight", "kanagawa", "rose-pine" },
+  themes = {
+    "catppuccin-mocha",
+    "catppuccin-macchiato",
+    "catppuccin-frappe",
+    "tokyonight-night",
+    "tokyonight-storm",
+    "tokyonight-moon",
+    "kanagawa-wave",
+    "kanagawa-dragon",
+    "rose-pine-main",
+    "rose-pine-moon",
+    "duskfox",
+    "nightfox",
+    "carbonfox",
+    "terafox",
+    "nordfox",
+    "dracula",
+    "gruvbox",
+    "everforest",
+    "nord",
+    "oxocarbon",
+    "melange",
+    "kanagawa-paper-ink",
+    "onedark",
+    "onedark_dark",
+    "onedark_vivid",
+    "github_dark_default",
+    "github_dark_dimmed",
+    "github_dark_high_contrast",
+    "cyberdream",
+    "vague",
+    "poimandres",
+    "pink-panic",
+  },
   livePreview = true,
 })
 vim.keymap.set("n", "<leader>t", "<cmd>Themery<CR>", { desc = "Open Themery" })
@@ -192,7 +225,7 @@ conform.setup({
 })
 
 local function get_conform_project_cfg()
-  local root = vim.fs.root(0, ".git")
+  local root = vim.fs.root(0, ".conform.json")
   if not root then return nil end
 
   local path = root .. "/.conform.json"
