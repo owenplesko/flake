@@ -1,10 +1,10 @@
 {
-  inputs,
   config,
   pkgs,
   ...
 }: {
   imports = [
+    ../../modules/home-manager/my-nvim
     ../../modules/home-manager/firefox
     ../../modules/home-manager/git
     ../../modules/home-manager/starship
@@ -27,6 +27,12 @@
     SOPS_AGE_KEY_FILE = "/etc/sops/age/keys.txt";
   };
 
+  programs.myNvim = {
+    enable = true;
+    withFormatters = true; 
+    languagePacks = "all";
+  };
+
   home.packages = with pkgs; [
     # media
     vlc
@@ -42,7 +48,6 @@
     remmina
 
     # dev
-    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myNvim
     llm-agents.opencode
     docker
     go
