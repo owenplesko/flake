@@ -1,6 +1,5 @@
-{pkgs, ...}: {
+{inputs, pkgs, ...}: {
   imports = [
-    ../../modules/home-manager/nvim
     ../../modules/home-manager/zsh
     ../../modules/home-manager/starship
   ];
@@ -8,6 +7,7 @@
   programs.home-manager.enable = true;
 
   home.packages = with pkgs; [
+    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myNvim
     maple-mono.NF-unhinted
     uv
     fastfetch
