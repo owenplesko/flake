@@ -260,3 +260,8 @@ vim.keymap.set({ "n", "v" }, "<leader>cf", function()
   local opts = cfg and conform_project_cfg_to_opts(cfg)
   conform.format(opts)
 end, { desc = "Format file" })
+
+require("gitsigns").setup{}
+
+vim.keymap.set("n", "<leader>gd", "<cmd>Gitsigns toggle_deleted<CR>", { desc = "Git: Toggle deleted lines" })
+vim.keymap.set("n", "<leader>gb", "<cmd>Gitsigns blame<CR>", { desc = "Git: Open blame" })

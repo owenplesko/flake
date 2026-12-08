@@ -1,13 +1,20 @@
-{inputs, pkgs, ...}: {
+{pkgs, ...}: {
   imports = [
     ../../modules/home-manager/zsh
     ../../modules/home-manager/starship
+    ../../modules/home-manager/my-nvim
   ];
 
   programs.home-manager.enable = true;
+  nix.package = pkgs.nix;
+
+  programs.myNvim = {
+    enable = true;
+    withFormatters = true; 
+    languagePacks = "all";
+  };
 
   home.packages = with pkgs; [
-    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myNvim
     maple-mono.NF-unhinted
     uv
     fastfetch
@@ -19,36 +26,7 @@
     yarn-berry_3
     awscli2
     github-cli
-    (stdenv.mkDerivation {
-      pname = "terraform";
-      version = "1.8.5";
-      src = fetchurl {
-        url = "https://releases.hashicorp.com/terraform/1.8.5/terraform_1.8.5_darwin_arm64.zip";
-        sha256 = "sha256-YnxQBatKK+42MW9JZ6QfFtVfeepzf3i2uzQyXHKMc+E=";
-      };
-      nativeBuildInputs = [unzip];
-      sourceRoot = ".";
-      installPhase = ''
-        mkdir -p $out/bin
-        install -m755 terraform $out/bin/terraform
-      '';
-    })
-
-    (stdenv.mkDerivation {
-      pname = "opencode";
-      version = "1.19.0";
-      src = fetchurl {
-        url = "https://github.com/anomalyco/opencode/releases/download/v1.19.0/opencode-darwin-arm64.zip";
-        sha256 = "sha256-DV9RGUjW+/7fm7FnU8CsQmE9zI3nXZ3rfo0M9YTI+6Y=";
-      };
-      nativeBuildInputs = [unzip];
-      sourceRoot = ".";
-      installPhase = ''
-        mkdir -p $out/bin
-        cp opencode $out/bin/opencode
-        chmod +x $out/bin/opencode
-      '';
-    })
+    llm-agents.opencode
   ];
 
   fonts.fontconfig.enable = true;
@@ -61,18 +39,6 @@
       font-size = 14;
       theme = "Catppuccin Mocha";
     };
-  };
-
-  services.skhd = {
-    enable = true;
-    config = ''
-      # Global Ghostty launcher
-      # Use Cmd+Option+T to avoid overriding "new tab" (Cmd+T) in apps.
-      cmd + alt - t : open -a "Ghostty"
-
-      # Global browser launcher
-      cmd + alt - b : open -a "Google Chrome"
-    '';
   };
 
   home = {

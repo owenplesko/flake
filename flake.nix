@@ -78,19 +78,13 @@
           ];
         };
       };
+
       darwinConfigurations."Owens-MacBook" = nix-darwin.lib.darwinSystem {
         specialArgs = { inherit inputs; };
         system = "aarch64-darwin";
         modules = [
           overlayModule
           ./hosts/personal-laptop/configuration.nix
-        ];
-      };
-      server = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
-        system = "x86_64-linux";
-        modules = [
-          ./hosts/server/configuration.nix
         ];
       };
 
@@ -100,7 +94,10 @@
         config.allowUnfree = true;
       };
       extraSpecialArgs = {inherit inputs;};
-      modules = [./hosts/work-laptop/home.nix];
+      modules = [
+      overlayModule
+      ./hosts/work-laptop/home.nix
+      ];
     };
 
       packages = forAllSystems (system: {

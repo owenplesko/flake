@@ -217,6 +217,7 @@ let
   treesitterGrammars = ps: lib.unique (pick (p: (p.grammars or (_: [ ])) ps));
 
   plugins = with pkgs.vimPlugins; [
+    gitsigns-nvim
     neo-tree-nvim
     markview-nvim
     nvim-lspconfig
