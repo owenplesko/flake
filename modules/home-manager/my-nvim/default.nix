@@ -22,6 +22,7 @@
     yaml = true;
 
     go = false;
+    groovy = false;
     rust = false;
     tailwind = false;
     kotlin = false;

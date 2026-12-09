@@ -173,6 +173,12 @@ let
       grammars = ps: [ ps.java ];
     };
 
+    groovy = {
+      lsps = [ pkgs.groovy-language-server ];
+      formatters = [ pkgs.npm-groovy-lint ];
+      grammars = ps: [ ps.groovy ];
+    };
+
     kotlin = {
       lsps = [ pkgs.kotlin-language-server ];
       formatters = [ ];

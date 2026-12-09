@@ -59,6 +59,7 @@ vim.lsp.enable({
 	"cssls",
 	"jsonls",
 	"jdtls",
+	"groovyls",
 	"kotlin_language_server",
 	"bashls",
 	"dockerls",
@@ -217,9 +218,10 @@ conform.setup({
 		sh = { "shfmt" },
 		bash = { "shfmt" },
 		nix = { "nixfmt" },
+		groovy = { "npm-groovy-lint" },
 	},
 	default_format_opts = {
-		lsp_format = "fallback",
+    lsp_format = "fallback",
 	},
 })
 
@@ -262,19 +264,9 @@ vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 	conform.format(opts)
 end, { desc = "Format file" })
 
-require("gitsigns").setup({
-	current_line_blame = true,
-	current_line_blame_opts = {
-		delay = 200,
-	},
-})
+require("gitsigns").setup({})
 
 vim.keymap.set("n", "<leader>gd", "<cmd>Gitsigns toggle_deleted<CR>", { desc = "Git: Toggle deleted lines" })
 vim.keymap.set("n", "<leader>gw", "<cmd>Gitsigns toggle_word_diff<CR>", { desc = "Git: Toggle word diff" })
-vim.keymap.set(
-	"n",
-	"<leader>gb",
-	"<cmd>Gitsigns toggle_current_line_blame<CR>",
-	{ desc = "Git: Toggle current line blame" }
-)
+vim.keymap.set("n", "<leader>gb", "<cmd>Gitsigns blame_line full=true <CR>", { desc = "Git: Blame current line" })
 vim.keymap.set("n", "<leader>gB", "<cmd>Gitsigns blame<CR>", { desc = "Git: Open full blame for buffer" })

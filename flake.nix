@@ -49,10 +49,23 @@
         "aarch64-darwin"
       ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+
       overlayModule = {
         nixpkgs.overlays = [
           llm-agents.overlays.shared-nixpkgs
           nur.overlays.default
+
+          # https://github.com/GroovyLanguageServer/groovy-language-server/pull/102
+          (final: prev: {
+            groovy-language-server = prev.groovy-language-server.overrideAttrs (old: {
+              patches = (old.patches or [ ]) ++ [
+                (final.fetchurl {
+                  url = "https://github.com/GroovyLanguageServer/groovy-language-server/commit/21f6d1f8d3d9b9ae27674dee0bb1aef7f983977a.patch";
+                  hash = "sha256-ZwfOy5ojLOm8PHO827PAoqgOyY8O2zQxp58z1ceUktY=";
+                })
+              ];
+            });
+          })
         ];
         nix.settings = {
           extra-substituters = [ "https://cache.numtide.com" ];
@@ -88,17 +101,17 @@
         ];
       };
 
-    homeConfigurations."work-laptop" = inputs.home-manager.lib.homeManagerConfiguration {
-      pkgs = import nixpkgs {
-        system = "aarch64-darwin";
-        config.allowUnfree = true;
+      homeConfigurations."work-laptop" = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = import nixpkgs {
+          system = "aarch64-darwin";
+          config.allowUnfree = true;
+        };
+        extraSpecialArgs = { inherit inputs; };
+        modules = [
+          overlayModule
+          ./hosts/work-laptop/home.nix
+        ];
       };
-      extraSpecialArgs = {inherit inputs;};
-      modules = [
-      overlayModule
-      ./hosts/work-laptop/home.nix
-      ];
-    };
 
       packages = forAllSystems (system: {
         myNvim = nixpkgs.legacyPackages.${system}.callPackage ./packages/nvim { };
