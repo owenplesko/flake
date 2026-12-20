@@ -247,7 +247,7 @@ let
     oxocarbon-nvim
     melange-nvim
     material-nvim
-    kanagawa-paper-nvim
+    kanagawa-paper
     cyberdream-nvim
     vague-nvim
     poimandres-nvim

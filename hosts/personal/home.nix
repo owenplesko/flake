@@ -23,9 +23,11 @@
     SOPS_AGE_KEY_FILE = "/etc/sops/age/keys.txt";
   };
 
+  stylix.enableReleaseChecks = false;
+
   programs.myNvim = {
     enable = true;
-    withFormatters = true; 
+    withFormatters = true;
     languagePacks = "all";
   };
 

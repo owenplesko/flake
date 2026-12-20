@@ -21,7 +21,10 @@
     config.allowUnfree = true;
   };
   nix = {
-    settings.experimental-features = "nix-command flakes";
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     channel.enable = false;
   };
 
@@ -76,6 +79,7 @@
 
   stylix = {
     enable = true;
+    enableReleaseChecks = false;
     image = ../../assets/backgrounds/pixel_galaxy.png;
     polarity = "dark";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/rose-pine.yaml";
