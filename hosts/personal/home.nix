@@ -23,8 +23,6 @@
     SOPS_AGE_KEY_FILE = "/etc/sops/age/keys.txt";
   };
 
-  xdg.configFile."cosmic/com.system76.CosmicComp/v1/show_titlebars".text = "false";
-
   stylix.enableReleaseChecks = false;
 
   programs.myNvim = {
