@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   ...
 }: {
@@ -19,9 +18,6 @@
     homeDirectory = "/home/owen";
     stateVersion = "23.05";
   };
-
-  # silence warning
-  gtk.gtk4.theme = config.gtk.theme;
 
   home.sessionVariables = {
     SOPS_AGE_KEY_FILE = "/etc/sops/age/keys.txt";
