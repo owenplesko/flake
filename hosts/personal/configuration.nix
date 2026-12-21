@@ -102,19 +102,14 @@
   virtualisation.docker.enable = true;
 
   # gamez
-  programs.gamescope = {
-    enable = true;
-    # prefer TV output, then main monitor output
-    args = [
-      "-f"
-      "-O"
-      "HDMI-A-1,DP-1"
-    ];
-  };
   programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
     extraPackages = with pkgs; [ er-patcher ];
+    extraEnv = {
+      PROTON_ENABLE_WAYLAND = "1";
+      WAYLANDDRV_PRIMARY_MONITOR = "HDMI-A-1";
+    };
   };
 
   # PORTAL
