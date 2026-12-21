@@ -106,9 +106,11 @@
   programs.steam = {
     enable = true;
     extraPackages = with pkgs; [ er-patcher ];
-    extraEnv = {
-      PROTON_ENABLE_WAYLAND = "1";
-      WAYLANDDRV_PRIMARY_MONITOR = "HDMI-A-1";
+    package = pkgs.steam.override {
+      extraEnv = {
+        PROTON_ENABLE_WAYLAND = "1";
+        WAYLANDDRV_PRIMARY_MONITOR = "HDMI-A-1";
+      };
     };
   };
 
