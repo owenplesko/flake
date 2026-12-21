@@ -102,7 +102,15 @@
   virtualisation.docker.enable = true;
 
   # gamez
-  programs.gamescope.enable = true;
+  programs.gamescope = {
+    enable = true;
+    # prefer TV output, then main monitor output
+    args = [
+      "-f"
+      "-O"
+      "HDMI-A-1,DP-1"
+    ];
+  };
   programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
