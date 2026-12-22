@@ -108,6 +108,18 @@
     extraPackages = with pkgs; [ er-patcher ];
   };
 
+  hardware.bluetooth = {
+    enable = true;
+
+    # For some reason pro controllers work better when the host name is prefixed
+    # with "Nintendo". I know it sounds crazy, but apparently there is a generic
+    # and first class firmware the controllers run, and the generic firmware is
+    # kinda trash and frequently disconnects.
+    #
+    # https://github.com/bluez/bluez/issues/1797
+    settings.General.Name = "Nintendo NixOS";
+  };
+
   # PORTAL
   xdg = {
     portal = {
@@ -177,8 +189,6 @@
       };
     };
   };
-
-  hardware.bluetooth.enable = true;
 
   # NVidia drivers
   hardware.graphics.enable = true;
