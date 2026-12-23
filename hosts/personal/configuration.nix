@@ -118,6 +118,9 @@
     #
     # https://github.com/bluez/bluez/issues/1797
     settings.General.Name = "Nintendo NixOS";
+    disabledPlugins = [
+      "hostname"
+    ];
   };
 
   # PORTAL
