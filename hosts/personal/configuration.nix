@@ -105,7 +105,10 @@
   programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
-    extraPackages = with pkgs; [ er-patcher ];
+    extraPackages = with pkgs; [
+      gamemode
+      erpatcher
+    ];
   };
 
   hardware.bluetooth = {
