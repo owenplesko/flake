@@ -49,6 +49,7 @@
         "wheel"
         "networkmanager"
         "docker"
+        "gamemode"
       ];
     };
   };
