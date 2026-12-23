@@ -107,7 +107,7 @@
     enable = true;
     extraPackages = with pkgs; [
       gamemode
-      erpatcher
+      er-patcher
     ];
   };
 
